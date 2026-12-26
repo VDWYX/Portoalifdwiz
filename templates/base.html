@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Portofolio {{ profil.nama }} - {{ profil.peran|join(', ') }}">
+<title>{% block title %}{{ profil.nama }}{% endblock %} — {{ profil.brand }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% block content %}{% endblock %}
+<nav id="dock">
+<a class="{{ 'cur' if aktif=='home' }}" href="{{ url_for('home') }}" title="Beranda" style="background:#1d1f6b">⌂</a><a class="{{ 'cur' if aktif=='work' }}" href="{{ url_for('work') }}" title="Portofolio" style="background:#0b2a45;color:#7cc4ff">Pf</a><a class="{{ 'cur' if aktif=='tv' }}" href="{{ url_for('tv') }}" title="TV" style="background:#3a1c05;color:#ffab4a">Tv</a><a class="{{ 'cur' if aktif=='book' }}" href="{{ url_for('book') }}" title="Buku" style="background:#f4c62d;color:#111">Bk</a>
+<button id="menu" title="Menu" style="background:#222">≡</button><button id="prof" title="Profil" style="background:#eee;color:#111">☺</button><a title="Instagram" href="https://instagram.com/mindsetcreativee" target="_blank" rel="noopener" style="background:linear-gradient(45deg,#f9a03f,#d6308f,#6a3bd1)">◎</a><a title="Email" href="mailto:alifdwinurrahman@gmail.com" style="background:#1e8fff">✉</a></nav>
+<template id="menu-tpl"><div class="menu">
+{% for ep, label, d in [('about','About','M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9c1-5 15-5 16 0'),
+                       ('skills','Skills','M4 19V9m8 10V4m8 15v-7'),
+                       ('work','Projects','M3 7h7l2 2h9v10H3z'),
+                       ('blog','Blog','M5 4h14v16H5zM8 9h8M8 13h8'),
+                       ('contact','Contact','M3 6h18v12H3zm0 0l9 7 9-7')] %}
+<a class="{{ 'cur' if aktif == ep }}" href="{{ url_for(ep) }}"><svg viewBox="0 0 24 24"><path d="{{ d }}"/></svg>{{ label }}</a>
+{% endfor %}
+</div></template>
+<dialog id="dlg"></dialog>
+<script>window.DATA={{ js_data|tojson }}</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

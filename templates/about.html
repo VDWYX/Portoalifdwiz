@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page on doc"><div class="wrap">
+<h1>About</h1>
+<div class="center"><img src="{{ url_for('static', filename='img/kartun.webp') }}" alt="Ilustrasi {{ profil.nama }}" style="width:200px;margin:auto;border-radius:20px">
+<h3>{{ profil.nama }}</h3><p class="type" data-type='{{ profil.peran|tojson }}'></p></div>
+<div class="box"><p>{{ profil.bio }}</p></div>
+</div></section>
+{% endblock %}

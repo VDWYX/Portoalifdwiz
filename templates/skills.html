@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<section class="page on doc"><div class="wrap">
+<h1>Skills</h1>
+<div class="grid2">
+{% for s in skills %}
+  <div class="box">
+    {% if s.level >= 80 %}<span class="badge">Mahir</span>{% elif s.level >= 60 %}<span class="badge">Menengah</span>{% else %}<span class="badge">Dasar</span>{% endif %}
+    {{ s.nama }}<div class="bar"><i style="--fill:{{ s.level }}%"></i></div>
+  </div>
+{% endfor %}
+</div>
+</div></section>
+{% endblock %}

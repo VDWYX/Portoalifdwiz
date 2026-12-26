@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Blog{% endblock %}
+{% block content %}
+<section class="page on doc"><div class="wrap">
+<h1>Blog</h1>
+{% for p in posts %}
+<a class="box" href="{{ url_for('post', post_id=p.id) }}"><h3>{{ p.judul }}</h3><p>{{ p.isi }}</p></a>
+{% else %}<p class="center">Belum ada tulisan.</p>{% endfor %}
+</div></section>
+{% endblock %}
