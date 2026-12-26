@@ -9,7 +9,7 @@ from flask import (Flask, abort, flash, jsonify, redirect, render_template,
 
 from data import BLOG, GROUPS, INFO, PROFIL, SKILLS, TABS, TITLES, VIDEOS
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.config.update(
     SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
     MAX_CONTENT_LENGTH=64 * 1024,
